@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Forely — score golf rounds with your group, live leaderboards, and stats." />
+  <title>Forely — Golf scoring &amp; stats</title>
+  <style>
+    :root {
+      --bg: #f8faf8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--accent-dark);
+    }
+    .tagline {
+      margin: 0.5rem 0 0;
+      font-size: 1.125rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    li { margin: 0.4rem 0; }
+    .stores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.75rem;
+    }
+    .stores a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.65rem 1.25rem;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      background: var(--accent);
+      border: 2px solid var(--accent-dark);
+    }
+    .stores a:hover { filter: brightness(1.05); }
+    .stores a.secondary {
+      background: var(--card);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .invite {
+      margin-top: 1.5rem;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b3;
+      font-size: 0.95rem;
+      color: #064e3b;
+    }
+    .invite strong { display: block; margin-bottom: 0.35rem; }
+    .invite code {
+      font-size: 0.85em;
+      word-break: break-all;
+      background: rgba(255,255,255,0.7);
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Forely</div>
+      <p class="tagline">Score rounds together. See the leaderboard. Track your game.</p>
+    </header>
+
+    <div class="card">
+      <h2>What it does</h2>
+      <ul>
+        <li>Set up a round with your group and keep scores hole by hole.</li>
+        <li>Live leaderboard and formats your crew actually uses.</li>
+        <li>Completed rounds and personal stats so you can see how you’re trending.</li>
+      </ul>
+    </div>
+
+    <div class="stores">
+      <!-- Replace href with your real store URLs when the app is published -->
+      <a id="link-ios" href="https://apps.apple.com/app/forely/id0000000000">Download on the App Store</a>
+      <a id="link-android" href="https://play.google.com/store/apps/details?id=com.example.forely">Get it on Google Play</a>
+    </div>
+
+    <div id="invite-box" class="invite" hidden>
+      <strong>You’re almost in</strong>
+      <span>Open Forely on your phone, then use <strong>Create account</strong> with this email:</span>
+      <p style="margin:0.5rem 0 0"><code id="invite-email"></code></p>
+    </div>
+
+    <footer>
+      <p>Forely — golf scoring for you and your foursome.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var email = params.get('email');
+      if (email && email.trim()) {
+        var box = document.getElementById('invite-box');
+        var el = document.getElementById('invite-email');
+        box.hidden = false;
+        el.textContent = email.trim();
+      }
+      // Optional: append ?email= to store links so analytics UTM can be added later
+    })();
+  </script>
+</body>
+</html>
